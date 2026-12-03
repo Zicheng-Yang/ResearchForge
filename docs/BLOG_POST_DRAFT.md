@@ -48,4 +48,4 @@ The tool checks consistency, not truth. It does not read papers or extract claim
 
 ## Links
 
-Repository: [to be added]. Demo: [to be added]. Video: [to be added].
+Repository: <https://github.com/Zicheng-Yang/ResearchForge>. Demo: <https://researchforge-science.streamlit.app/>. Video: <https://youtu.be/COyqYZXBwJg>.

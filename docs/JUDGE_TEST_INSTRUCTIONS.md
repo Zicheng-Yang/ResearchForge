@@ -2,7 +2,7 @@
 
 Time needed: about five minutes. No login, no API key, no installation if you use the hosted app.
 
-Hosted app: `[URL to be added by the team after deployment]`. Source: `[GitHub URL to be added after publication]`.
+Hosted app: `https://researchforge-science.streamlit.app/`. Source: `https://github.com/Zicheng-Yang/ResearchForge`.
 
 To run locally instead: `python -m pip install -r requirements.txt`, then `python -m streamlit run app.py`.
 

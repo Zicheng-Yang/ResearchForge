@@ -12,7 +12,7 @@ ResearchForge checks whether the claims, data files, equations, parameters, boun
 
 ## Try it in three minutes
 
-1. Open the app (local command below, or the hosted link in the Devpost submission).
+1. Open the app (local command below, or the hosted app at <https://researchforge-science.streamlit.app/>).
 2. On **Overview**, press **Start guided demo: DEMO_CONFLICT**. The app loads a synthetic cantilever-beam project that has defects planted in its records and runs the audit.
 3. On **Consistency Audit**, read the findings. Select one under **Trace an issue to its source** to see which claims depend on the faulty record.
 4. Open **Evidence Graph** to see the claim to evidence to data chain, with failing records coloured.
@@ -114,4 +114,4 @@ See `docs/DEPLOYMENT_GUIDE.md`. The app needs only `requirements.txt` and `app.p
 
 ## License
 
-MIT. See `LICENSE`. (Candidate licence, to be confirmed by the repository owner before publication.)
+MIT. See `LICENSE`.

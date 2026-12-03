@@ -1,4 +1,4 @@
-ResearchForge public release manifest (release candidate R3, local only, not published)
+ResearchForge public release manifest (release candidate R3, published on 3 December 2026)
 
 WHAT GOES PUBLIC
   Exactly the files listed under REVIEWED FILES at the end of this file, and nothing else. The staging step

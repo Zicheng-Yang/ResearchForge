@@ -1,6 +1,6 @@
 # Test results
 
-Status: **R3. The full suite was run by ZCode on the final source of release candidate R3, before it was frozen (3 December 2026, 17:43 UTC). Not an acceptance result: the independent targeted review of R3 has not started.**
+Status: **R3. The full suite was run by ZCode on the final source of release candidate R3, before it was frozen (3 December 2026, 17:43 UTC). Gemini's final gate review of R3 (3 December 2026) reproduced both fixes independently through the real `load_project()` path, ran the 42 regression tests (42 passed), found no new blocker and recommended publication (GO).**
 
 How the three candidates got here:
 

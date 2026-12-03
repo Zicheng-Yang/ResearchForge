@@ -1,6 +1,6 @@
 # Devpost draft: ResearchForge
 
-Status: **draft, not submitted.** Items in [square brackets] must be filled by the team.
+Status: **final draft, not submitted.** The app, repository and video links are live; the blog post is optional.
 
 **Category:** Frankenstein
 **Tagline:** Check that a research project's claims, data, units and boundary conditions agree, and recompute the numbers, before it ships.
@@ -66,7 +66,7 @@ Python, Streamlit, Pandas, NumPy, SciPy, Pint, Plotly, NetworkX, Pytest, Hypothe
 
 ## Links
 
-- Hosted app: [to be added]
-- GitHub repository: [to be added after the owner publishes it]
-- Demo video (YouTube): [to be added]
+- Hosted app: <https://researchforge-science.streamlit.app/>
+- GitHub repository: <https://github.com/Zicheng-Yang/ResearchForge>
+- Demo video (YouTube): <https://youtu.be/COyqYZXBwJg>
 - Blog post: [to be added]

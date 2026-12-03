@@ -1,0 +1,75 @@
+=== DEMO_CLEAN: overall PASS counts {'PASS': 35, 'WARNING': 0, 'FAIL': 0, 'NOT_VERIFIED': 0} fingerprint c52cb6c905f7531a
+  claim CL_1: PASS
+  claim CL_2: PASS
+  claim CL_3: PASS
+  VR_CL_1: PASS | nrmse = 0.008775 <= tolerance 0.05 (11 points, equation EQ_DEFL, dataset DS_LOAD).
+  VR_CL_2: PASS | fitted slope 1001.26 N/m vs theory 1000 N/m: relative error 0.001258 <= tolerance 0.05.
+  VR_CL_3: PASS | max_rel_error = 0.01869 <= tolerance 0.05 (11 points, equation EQ_DEFL, dataset DS_REPEAT).
+=== DEMO_CONFLICT (as loaded): overall FAIL counts {'PASS': 37, 'WARNING': 3, 'FAIL': 19, 'NOT_VERIFIED': 2} fingerprint 41d72ed35818d88f
+  claim CL_1: FAIL
+  claim CL_2: FAIL
+  claim CL_3: FAIL
+  claim CL_4: FAIL
+  claim CL_5: NOT_VERIFIED
+  claim CL_6: FAIL
+  claim CL_7: FAIL
+  VR_CL_1: FAIL | nrmse = 682.2 > tolerance 0.05 (11 points, equation EQ_DEFL, dataset DS_LOAD). Prediction/data ratio is about 576.4 at every point.
+  VR_CL_2: FAIL | fitted slope 1001.26 N/m vs theory 1.728 N/m: relative error 578.4 > tolerance 0.05.
+  VR_CL_3: FAIL | nrmse = 679.6 > tolerance 0.05 (11 points, equation EQ_DEFL, dataset DS_STALE). Prediction/data ratio is about 577.1 at every point.
+  VR_CL_4: FAIL | fitted slope 1001.26 N/m vs theory 1.728 N/m: relative error 578.4 > tolerance 0.05.
+  VR_CL_6: FAIL | Verification blocked: column 'tip_deflection_mm' of dataset DS_BADVAL has 3 missing or invalid value(s)
+  VR_CL_7: FAIL | Verification blocked: dataset DS_GONE could not be read (see dataset findings)
+  [FAIL] RF-ID-001 DUPLICATE_ID EV_DS1: ID 'EV_DS1' is used 2 times (Evidence). Relations to it are ambiguous.
+  [FAIL] RF-UNT-002 UNIT_DIMENSION_MISMATCH P_FMAX: Parameter P_FMAX (Maximum test load) has unit 'N*m' with dimension [mass] * [length] ** 2 / [time] ** 2, but the expected quantity is 'N' with dimension [mass] * [length] / [time] ** 2.
+  [FAIL] RF-HSH-001 HASH_MISMATCH DS_STALE: File 'load_deflection_run3.csv' changed after it was pinned. Pinned SHA-256 1760ffd1e4ef1497..., actual 6b65ac0a4c59b92c....
+  [FAIL] RF-DAT-002 INVALID_VALUES DS_BADVAL: Dataset DS_BADVAL has 3 invalid cell(s) (missing 1, non-finite 1, non-numeric 1): row 4, column 'tip_deflection_mm' = 'n/a' (non-numeric); row 6, column 'tip_deflection_mm' = '' (missing); row 8, column 'tip_deflection_mm' = 'nan' (non-finite).
+  [FAIL] RF-FIL-001 DATA_FILE_MISSING DS_GONE: Data file 'load_deflection_run5_missing.csv' of dataset DS_GONE does not exist.
+  [FAIL] RF-PAR-001 PARAMETER_MISMATCH P_L: Parameter P_L says L = 0.25 m, but dataset DS_LOAD records L = 300 mm (= 0.3 m). Relative difference 0.167.
+  [FAIL] RF-PAR-001 PARAMETER_MISMATCH P_L: Parameter P_L says L = 0.25 m, but dataset DS_STALE records L = 300 mm (= 0.3 m). Relative difference 0.167.
+  [FAIL] RF-PAR-001 PARAMETER_MISMATCH P_L: Parameter P_L says L = 0.25 m, but dataset DS_BADVAL records L = 300 mm (= 0.3 m). Relative difference 0.167.
+  [FAIL] RF-PAR-001 PARAMETER_MISMATCH P_L: Parameter P_L says L = 0.25 m, but dataset DS_GONE records L = 300 mm (= 0.3 m). Relative difference 0.167.
+  [FAIL] RF-BCX-001 BC_MISMATCH DS_LOAD: Dataset DS_LOAD was acquired under boundary condition BC_PINNED ('simply-supported'), but equation EQ_DEFL is only valid for 'fixed-free'.
+  [FAIL] RF-BCX-001 BC_MISMATCH DS_LOAD: Dataset DS_LOAD was acquired under boundary condition BC_PINNED ('simply-supported'), but equation EQ_K is only valid for 'fixed-free'.
+  [NOT_VERIFIED] RF-EVD-003 EXTERNAL_DOCUMENT EV_DOC: Evidence EV_DOC is an external document ('Supplier datasheet, fatigue section (document not included)'). ResearchForge cannot check its content.
+  [FAIL] RF-NUM-001 TOLERANCE_EXCEEDED CL_1: nrmse = 682.2 > tolerance 0.05 (11 points, equation EQ_DEFL, dataset DS_LOAD). Prediction/data ratio is about 576.4 at every point.
+  [FAIL] RF-NUM-001 TOLERANCE_EXCEEDED CL_2: fitted slope 1001.26 N/m vs theory 1.728 N/m: relative error 578.4 > tolerance 0.05.
+  [WARNING] RF-EVD-004 VERIFICATION_INPUT_NOT_CITED CL_3: Claim CL_3 is verified with dataset DS_STALE, but no evidence record cites it.
+  [FAIL] RF-NUM-001 TOLERANCE_EXCEEDED CL_3: nrmse = 679.6 > tolerance 0.05 (11 points, equation EQ_DEFL, dataset DS_STALE). Prediction/data ratio is about 577.1 at every point.
+  [WARNING] RF-NUM-003 OUTSIDE_VALIDITY_RANGE CL_3: 3 of 11 value(s) of 'F' (column 'load_N' of dataset DS_STALE) lie outside the validity range [0.0, 30.0] N of equation EQ_DEFL. Data row(s) 9, 10, 11.
+  [FAIL] RF-EVD-001 MISSING_EVIDENCE CL_4: Claim CL_4 has no supporting evidence: "The calibration stiffness agrees with 3 E I / L^3 within 5 %."
+  [WARNING] RF-EVD-004 VERIFICATION_INPUT_NOT_CITED CL_4: Claim CL_4 is verified with dataset DS_LOAD, equation EQ_K, but no evidence record cites it.
+  [FAIL] RF-NUM-001 TOLERANCE_EXCEEDED CL_4: fitted slope 1001.26 N/m vs theory 1.728 N/m: relative error 578.4 > tolerance 0.05.
+  [NOT_VERIFIED] RF-CLM-001 CLAIM_NOT_VERIFIED CL_5: Claim CL_5 has no executable verification, so its content was not checked.
+  [FAIL] RF-NUM-002 VERIFICATION_BLOCKED CL_6: Verification blocked: column 'tip_deflection_mm' of dataset DS_BADVAL has 3 missing or invalid value(s)
+  [FAIL] RF-NUM-002 VERIFICATION_BLOCKED CL_7: Verification blocked: dataset DS_GONE could not be read (see dataset findings)
+  [FAIL] RF-FIG-001 FIGURE_UNTRACEABLE FIG_2: Figure FIG_2 ('Stiffness plot pasted from a slide deck') names no source dataset (source note: 'screenshot of unknown origin'). It cannot be regenerated from raw data.
+--- fix 1: Set unit of P_E to GPa (the value 200 is gigapascals)
+--- fix 2: Set P_L to 0.30 m (the data log of DS_LOAD records 300 mm)
+--- fix 3: Set unit of P_FMAX to N
+--- fix 4: Link DS_LOAD to BC_FIXED (the clamped set-up used in the experiment)
+--- fix 5: Rename the second evidence record EV_DS1 to EV_DS3
+--- fix 6: Cite EV_DS3 in CL_3
+--- fix 7: Attach EV_DS1 and EV_EQ_K to CL_4
+--- fix 8: Re-pin the SHA-256 of DS_STALE after reviewing the edit
+--- fix 9: Link FIG_2 to DS_LOAD (load_N vs tip_deflection_mm)
+=== DEMO_CONFLICT (after guided fixes): overall FAIL counts {'PASS': 52, 'WARNING': 1, 'FAIL': 4, 'NOT_VERIFIED': 2} fingerprint 44c7dcf73cf0e515
+  claim CL_1: PASS
+  claim CL_2: PASS
+  claim CL_3: WARNING
+  claim CL_4: PASS
+  claim CL_5: NOT_VERIFIED
+  claim CL_6: FAIL
+  claim CL_7: FAIL
+  VR_CL_1: PASS | nrmse = 0.008775 <= tolerance 0.05 (11 points, equation EQ_DEFL, dataset DS_LOAD).
+  VR_CL_2: PASS | fitted slope 1001.26 N/m vs theory 1000 N/m: relative error 0.001258 <= tolerance 0.05.
+  VR_CL_3: WARNING | nrmse = 0.0222 <= tolerance 0.05 (11 points, equation EQ_DEFL, dataset DS_STALE).
+  VR_CL_4: PASS | fitted slope 1001.26 N/m vs theory 1000 N/m: relative error 0.001258 <= tolerance 0.05.
+  VR_CL_6: FAIL | Verification blocked: column 'tip_deflection_mm' of dataset DS_BADVAL has 3 missing or invalid value(s)
+  VR_CL_7: FAIL | Verification blocked: dataset DS_GONE could not be read (see dataset findings)
+  [FAIL] RF-DAT-002 INVALID_VALUES DS_BADVAL: Dataset DS_BADVAL has 3 invalid cell(s) (missing 1, non-finite 1, non-numeric 1): row 4, column 'tip_deflection_mm' = 'n/a' (non-numeric); row 6, column 'tip_deflection_mm' = '' (missing); row 8, column 'tip_deflection_mm' = 'nan' (non-finite).
+  [FAIL] RF-FIL-001 DATA_FILE_MISSING DS_GONE: Data file 'load_deflection_run5_missing.csv' of dataset DS_GONE does not exist.
+  [NOT_VERIFIED] RF-EVD-003 EXTERNAL_DOCUMENT EV_DOC: Evidence EV_DOC is an external document ('Supplier datasheet, fatigue section (document not included)'). ResearchForge cannot check its content.
+  [WARNING] RF-NUM-003 OUTSIDE_VALIDITY_RANGE CL_3: 3 of 11 value(s) of 'F' (column 'load_N' of dataset DS_STALE) lie outside the validity range [0.0, 30.0] N of equation EQ_DEFL. Data row(s) 9, 10, 11.
+  [NOT_VERIFIED] RF-CLM-001 CLAIM_NOT_VERIFIED CL_5: Claim CL_5 has no executable verification, so its content was not checked.
+  [FAIL] RF-NUM-002 VERIFICATION_BLOCKED CL_6: Verification blocked: column 'tip_deflection_mm' of dataset DS_BADVAL has 3 missing or invalid value(s)
+  [FAIL] RF-NUM-002 VERIFICATION_BLOCKED CL_7: Verification blocked: dataset DS_GONE could not be read (see dataset findings)

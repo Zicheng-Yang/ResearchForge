@@ -1,0 +1,16 @@
+{
+  "command": "python -m pytest -q --tb=short -p no:cacheprovider",
+  "python": "3.13.1",
+  "exit_code": 0,
+  "counts": {
+    "passed": 474,
+    "failed": 0,
+    "error": 0,
+    "skipped": 0,
+    "xfailed": 0,
+    "xpassed": 0,
+    "warnings": 0
+  },
+  "duration_s": 24.88,
+  "finished_utc": "2026-12-03T17:43:03Z"
+}

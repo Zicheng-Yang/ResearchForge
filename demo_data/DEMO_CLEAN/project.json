@@ -1,0 +1,357 @@
+{
+  "project_id": "DEMO_CLEAN",
+  "title": "Synthetic cantilever as a linear spring (clean)",
+  "description": "SYNTHETIC DEMO DATA. Every key record is consistent. Two loading runs are compared with Euler-Bernoulli theory.",
+  "synthetic": true,
+  "default_tolerance": 0.05,
+  "parameters": [
+    {
+      "id": "P_E",
+      "name": "Young's modulus",
+      "symbol": "E",
+      "value": 200.0,
+      "unit": "GPa",
+      "expected_unit": "Pa",
+      "source": "SYNTHETIC DEMO DATA: researchforge.demo_builder (design value)"
+    },
+    {
+      "id": "P_L",
+      "name": "Free length",
+      "symbol": "L",
+      "value": 0.3,
+      "unit": "m",
+      "expected_unit": "m",
+      "source": "SYNTHETIC DEMO DATA: researchforge.demo_builder (design value)"
+    },
+    {
+      "id": "P_B",
+      "name": "Section width",
+      "symbol": "b",
+      "value": 20.0,
+      "unit": "mm",
+      "expected_unit": "m",
+      "source": "SYNTHETIC DEMO DATA: researchforge.demo_builder (design value)"
+    },
+    {
+      "id": "P_H",
+      "name": "Section thickness",
+      "symbol": "h",
+      "value": 3.0,
+      "unit": "mm",
+      "expected_unit": "m",
+      "source": "SYNTHETIC DEMO DATA: researchforge.demo_builder (design value)"
+    },
+    {
+      "id": "P_FMAX",
+      "name": "Maximum test load",
+      "symbol": "Fmax",
+      "value": 20.0,
+      "unit": "N",
+      "expected_unit": "N",
+      "source": "SYNTHETIC DEMO DATA: researchforge.demo_builder (test plan)"
+    }
+  ],
+  "boundary_conditions": [
+    {
+      "id": "BC_FIXED",
+      "name": "Clamped root, free tip",
+      "bc_type": "fixed-free",
+      "description": "Beam clamped at x=0, point load at the free end (synthetic set-up).",
+      "source": "SYNTHETIC DEMO DATA: researchforge.demo_builder"
+    }
+  ],
+  "datasets": [
+    {
+      "id": "DS_LOAD",
+      "name": "Load-deflection run 1",
+      "path": "load_deflection_run1.csv",
+      "sha256": "4829b7e3eabfa1fb3521720361026e85398a1e618c4a4dc7f1d0343ddcc349fb",
+      "columns": {
+        "load_N": "N",
+        "tip_deflection_mm": "mm"
+      },
+      "bc_id": "BC_FIXED",
+      "declared_parameters": [
+        {
+          "symbol": "L",
+          "value": 300.0,
+          "unit": "mm"
+        },
+        {
+          "symbol": "b",
+          "value": 20.0,
+          "unit": "mm"
+        },
+        {
+          "symbol": "h",
+          "value": 3.0,
+          "unit": "mm"
+        }
+      ],
+      "source": "SYNTHETIC DEMO DATA: researchforge.demo_builder"
+    },
+    {
+      "id": "DS_REPEAT",
+      "name": "Load-deflection run 2",
+      "path": "load_deflection_run2.csv",
+      "sha256": "9e7f454ab3298fbbe4d3f2f84ff1bfe11a09bcce9c828f24e0d40c4f894c4d5b",
+      "columns": {
+        "load_N": "N",
+        "tip_deflection_mm": "mm"
+      },
+      "bc_id": "BC_FIXED",
+      "declared_parameters": [
+        {
+          "symbol": "L",
+          "value": 300.0,
+          "unit": "mm"
+        },
+        {
+          "symbol": "b",
+          "value": 20.0,
+          "unit": "mm"
+        },
+        {
+          "symbol": "h",
+          "value": 3.0,
+          "unit": "mm"
+        }
+      ],
+      "source": "SYNTHETIC DEMO DATA: researchforge.demo_builder"
+    }
+  ],
+  "equations": [
+    {
+      "id": "EQ_DEFL",
+      "name": "Cantilever tip deflection under an end load",
+      "expression": "F*L**3/(3*E*(b*h**3/12))",
+      "output_symbol": "delta",
+      "output_unit": "m",
+      "symbols": [
+        {
+          "symbol": "F",
+          "unit": "N",
+          "role": "variable",
+          "meaning": "Transverse tip load"
+        },
+        {
+          "symbol": "L",
+          "unit": "m",
+          "role": "parameter",
+          "meaning": "Free length of the beam"
+        },
+        {
+          "symbol": "E",
+          "unit": "Pa",
+          "role": "parameter",
+          "meaning": "Young's modulus"
+        },
+        {
+          "symbol": "b",
+          "unit": "m",
+          "role": "parameter",
+          "meaning": "Cross-section width"
+        },
+        {
+          "symbol": "h",
+          "unit": "m",
+          "role": "parameter",
+          "meaning": "Cross-section height (thickness in the bending direction)"
+        }
+      ],
+      "assumptions": [
+        "Euler-Bernoulli beam theory (shear deformation neglected)",
+        "Linear elastic, homogeneous, isotropic material",
+        "Constant rectangular cross-section",
+        "Small deflections: delta / L below 0.1",
+        "Ideal fixed support at one end, load applied at the free end"
+      ],
+      "validity": [
+        {
+          "symbol": "F",
+          "min": 0.0,
+          "max": 30.0,
+          "unit": "N"
+        }
+      ],
+      "validity_note": "Small deflection, delta/L < 0.1, slenderness L/h > 10.",
+      "valid_bc_types": [
+        "fixed-free"
+      ],
+      "source": "SYNTHETIC DEMO DATA: researchforge.demo_builder (formula library)"
+    },
+    {
+      "id": "EQ_K",
+      "name": "Cantilever tip stiffness",
+      "expression": "3*E*(b*h**3/12)/L**3",
+      "output_symbol": "k",
+      "output_unit": "N/m",
+      "symbols": [
+        {
+          "symbol": "L",
+          "unit": "m",
+          "role": "parameter",
+          "meaning": "Free length of the beam"
+        },
+        {
+          "symbol": "E",
+          "unit": "Pa",
+          "role": "parameter",
+          "meaning": "Young's modulus"
+        },
+        {
+          "symbol": "b",
+          "unit": "m",
+          "role": "parameter",
+          "meaning": "Cross-section width"
+        },
+        {
+          "symbol": "h",
+          "unit": "m",
+          "role": "parameter",
+          "meaning": "Cross-section height"
+        }
+      ],
+      "assumptions": [
+        "Same assumptions as the tip deflection formula",
+        "Stiffness is the ratio of tip load to tip deflection"
+      ],
+      "validity": [],
+      "validity_note": "Valid while the tip load-deflection relation is linear (delta/L < 0.1).",
+      "valid_bc_types": [
+        "fixed-free"
+      ],
+      "source": "SYNTHETIC DEMO DATA: researchforge.demo_builder (formula library)"
+    }
+  ],
+  "figures": [
+    {
+      "id": "FIG_1",
+      "title": "Tip deflection vs load, run 1",
+      "dataset_id": "DS_LOAD",
+      "x_column": "load_N",
+      "y_column": "tip_deflection_mm",
+      "equation_id": "EQ_DEFL",
+      "kind": "model_vs_data",
+      "source": "SYNTHETIC DEMO DATA: researchforge.demo_builder"
+    },
+    {
+      "id": "FIG_2",
+      "title": "Residuals of run 1 against theory",
+      "dataset_id": "DS_LOAD",
+      "x_column": "load_N",
+      "y_column": "tip_deflection_mm",
+      "equation_id": "EQ_DEFL",
+      "kind": "residuals",
+      "source": "SYNTHETIC DEMO DATA: researchforge.demo_builder"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "EV_DS1",
+      "kind": "dataset",
+      "ref_id": "DS_LOAD",
+      "description": "Run 1 load-deflection table",
+      "source": "SYNTHETIC DEMO DATA: researchforge.demo_builder"
+    },
+    {
+      "id": "EV_DS2",
+      "kind": "dataset",
+      "ref_id": "DS_REPEAT",
+      "description": "Run 2 load-deflection table",
+      "source": "SYNTHETIC DEMO DATA: researchforge.demo_builder"
+    },
+    {
+      "id": "EV_EQ_DEFL",
+      "kind": "equation",
+      "ref_id": "EQ_DEFL",
+      "description": "Tip deflection formula with assumptions",
+      "source": "SYNTHETIC DEMO DATA: researchforge.demo_builder"
+    },
+    {
+      "id": "EV_EQ_K",
+      "kind": "equation",
+      "ref_id": "EQ_K",
+      "description": "Tip stiffness formula with assumptions",
+      "source": "SYNTHETIC DEMO DATA: researchforge.demo_builder"
+    },
+    {
+      "id": "EV_FIG1",
+      "kind": "figure",
+      "ref_id": "FIG_1",
+      "description": "Load-deflection plot generated from DS_LOAD",
+      "source": "SYNTHETIC DEMO DATA: researchforge.demo_builder"
+    }
+  ],
+  "claims": [
+    {
+      "id": "CL_1",
+      "text": "Run 1 tip deflection follows delta = F L^3 / (3 E I) within 5 % NRMSE.",
+      "evidence_ids": [
+        "EV_DS1",
+        "EV_EQ_DEFL",
+        "EV_FIG1"
+      ],
+      "verification": {
+        "type": "model_vs_data",
+        "equation_id": "EQ_DEFL",
+        "dataset_id": "DS_LOAD",
+        "input_columns": {
+          "F": "load_N"
+        },
+        "output_column": "tip_deflection_mm",
+        "x_column": "",
+        "y_column": "",
+        "expected_equation_id": "",
+        "metric": "nrmse",
+        "tolerance": 0.05
+      },
+      "source": "SYNTHETIC DEMO DATA: researchforge.demo_builder"
+    },
+    {
+      "id": "CL_2",
+      "text": "The stiffness fitted from run 1 agrees with 3 E I / L^3 within 5 %.",
+      "evidence_ids": [
+        "EV_DS1",
+        "EV_EQ_K"
+      ],
+      "verification": {
+        "type": "linear_fit",
+        "equation_id": "",
+        "dataset_id": "DS_LOAD",
+        "input_columns": {},
+        "output_column": "",
+        "x_column": "tip_deflection_mm",
+        "y_column": "load_N",
+        "expected_equation_id": "EQ_K",
+        "metric": "slope_rel_error",
+        "tolerance": 0.05
+      },
+      "source": "SYNTHETIC DEMO DATA: researchforge.demo_builder"
+    },
+    {
+      "id": "CL_3",
+      "text": "Run 2 repeats the theory within 5 % maximum relative error.",
+      "evidence_ids": [
+        "EV_DS2",
+        "EV_EQ_DEFL"
+      ],
+      "verification": {
+        "type": "model_vs_data",
+        "equation_id": "EQ_DEFL",
+        "dataset_id": "DS_REPEAT",
+        "input_columns": {
+          "F": "load_N"
+        },
+        "output_column": "tip_deflection_mm",
+        "x_column": "",
+        "y_column": "",
+        "expected_equation_id": "",
+        "metric": "max_rel_error",
+        "tolerance": 0.05
+      },
+      "source": "SYNTHETIC DEMO DATA: researchforge.demo_builder"
+    }
+  ],
+  "change_log": []
+}

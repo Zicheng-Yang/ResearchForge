@@ -1,0 +1,134 @@
+ResearchForge public release manifest (release candidate R3, local only, not published)
+
+WHAT GOES PUBLIC
+  Exactly the files listed under REVIEWED FILES at the end of this file, and nothing else. The staging step
+  adds those paths by name and stops if `git ls-files` prints anything else.
+
+  app.py, requirements.txt, LICENSE, README.md, .gitignore, .gitattributes
+  researchforge/            core library and UI pages
+  demo_data/                synthetic demo projects
+  tests/                    pytest, Hypothesis and AppTest tests (10 files)
+  scripts/                  generate_demo_data.py, run_tests.py, launch_check.py, audit_demo.py,
+                            take_screenshots.py, release_scan.py
+  docs/                     README support documents, deployment guide, Devpost draft, judge instructions,
+                            Kiro usage writeup, screenshots (9 PNG files)
+  docs/logs/                pytest_latest.json, audit_demo.txt, launch_check.json only
+  .kiro/                    specs, steering, hooks (the hook is disabled)
+  .streamlit/config.toml
+  delivery/                 TEST_RESULTS.md, DEFECT_RESOLUTION_REPORT.md, PUBLIC_RELEASE_MANIFEST.txt only
+
+WHAT STAYS OUT (listed in .gitignore)
+  .venv/, venv/, env/, caches, *.log, .env, .env.*, .streamlit/secrets.toml
+  env_check/, ENVIRONMENT_READINESS.md, ENVIRONMENT_TEST_LOG.txt, INSTALLED_DEPENDENCIES.txt
+  references/               private reference material (not part of the project)
+  QA_GEMINI_R3/             material of the independent review of R1 (private, not part of the project)
+  QA_GEMINI_R2_FINAL/       material of the independent review of R2 (private, not part of the project)
+  release_scan.local.json   project-specific scan rules (account name, private keywords)
+  docs/screenshots/_warmup.png   warm-up capture of the screenshot script
+  docs/logs/ (all other files), for example pytest_latest.txt and release_scan.txt
+  delivery/ (all other files): RELEASE_CANDIDATE_R1.json, RELEASE_CANDIDATE_R2.json, RELEASE_CANDIDATE_R3.json,
+                               SHA256SUMS.txt, SHA256SUMS_R2.txt, SHA256SUMS_R3.txt, git_*.txt, records of the frozen trees
+  RELEASE_CANDIDATE_STATUS.md, R2_TARGETED_FIX_REPORT.md, R2_REGRESSION_TEST_RESULTS.md, R2_RELEASE_STATUS.md,
+  R3_BLOCKER_FIX_REPORT.md, R3_RELEASE_STATUS.md,
+  IMPLEMENTATION_STATUS.md, FINAL_EXECUTION_HANDOFF.md, ZCODE_RELEASE_FINALIZATION_REPORT.md
+  scripts/list_tree.py, safe_unzip.py, debug_graph.py, env_check.py, make_release_candidate.py, make_release_r2.py,
+  make_release_r3.py
+
+NOT TO APPEAR IN ANY PUBLIC FILE
+  local absolute paths, personal names, internal diagnostics, private reference material, credentials,
+  data of other research projects
+
+CHECK BEFORE FREEZING
+  scripts/release_scan.py must report 0 hard findings. It scans the files as Git stores them and reads the
+  project-specific words from the untracked release_scan.local.json; its report says whether that file was
+  found. Soft findings are reviewed by hand. PNG files are checked for metadata chunks and by eye.
+
+HOW THE FROZEN TREE IS IDENTIFIED
+  The tag RELEASE_CANDIDATE_R3 names the frozen content. delivery/SHA256SUMS_R3.txt (not committed) lists
+  the SHA-256 of every committed file as stored in git. Git stores text files with LF line endings; the three
+  files under docs/logs/ are written with CRLF by the scripts on Windows and are stored with LF.
+  The tags RELEASE_CANDIDATE_R1 and RELEASE_CANDIDATE_R2 and delivery/SHA256SUMS.txt and SHA256SUMS_R2.txt
+  belong to the first two candidates. All tags and commits stay in the local repository; each candidate adds
+  one commit on top of the one before and removes nothing.
+  docs/screenshots/09 was captured after the first two guided corrections of DEMO_CONFLICT, in the same
+  window size as the others. The page shown is app.py without any change. No screenshot changed for R3.
+
+REVIEWED FILES (one repository-relative path per line)
+.gitattributes
+.gitignore
+.kiro/hooks/run-tests-on-edit.kiro.hook
+.kiro/specs/researchforge/design.md
+.kiro/specs/researchforge/requirements.md
+.kiro/specs/researchforge/tasks.md
+.kiro/steering/product.md
+.kiro/steering/structure.md
+.kiro/steering/tech.md
+.streamlit/config.toml
+LICENSE
+README.md
+app.py
+delivery/DEFECT_RESOLUTION_REPORT.md
+delivery/PUBLIC_RELEASE_MANIFEST.txt
+delivery/TEST_RESULTS.md
+demo_data/DEMO_CLEAN/load_deflection_run1.csv
+demo_data/DEMO_CLEAN/load_deflection_run2.csv
+demo_data/DEMO_CLEAN/project.json
+demo_data/DEMO_CONFLICT/load_deflection_run1.csv
+demo_data/DEMO_CONFLICT/load_deflection_run3.csv
+demo_data/DEMO_CONFLICT/load_deflection_run4.csv
+demo_data/DEMO_CONFLICT/project.json
+docs/BLOG_POST_DRAFT.md
+docs/DEMO_VIDEO_SCRIPT.md
+docs/DEPLOYMENT_GUIDE.md
+docs/DEVPOST_FINAL_DRAFT.md
+docs/JUDGE_TEST_INSTRUCTIONS.md
+docs/KIRO_USAGE_WRITEUP.md
+docs/SUBMISSION_CHECKLIST.md
+docs/logs/audit_demo.txt
+docs/logs/launch_check.json
+docs/logs/pytest_latest.json
+docs/screenshots/01_overview_start.png
+docs/screenshots/02_overview_conflict_loaded.png
+docs/screenshots/03_consistency_audit_conflict.png
+docs/screenshots/04_evidence_graph_conflict.png
+docs/screenshots/05_numerical_verification_conflict.png
+docs/screenshots/06_data_explorer_clean.png
+docs/screenshots/07_numerical_verification_clean.png
+docs/screenshots/08_export_report_clean.png
+docs/screenshots/09_numerical_verification_claim_fails_check_passes.png
+requirements.txt
+researchforge/__init__.py
+researchforge/auditor.py
+researchforge/demo_builder.py
+researchforge/fixes.py
+researchforge/formulas.py
+researchforge/graph.py
+researchforge/labels.py
+researchforge/loader.py
+researchforge/models.py
+researchforge/numerics.py
+researchforge/plots.py
+researchforge/report.py
+researchforge/safe_expr.py
+researchforge/ui/__init__.py
+researchforge/ui/pages.py
+researchforge/ui/state.py
+researchforge/units.py
+researchforge/verification.py
+scripts/audit_demo.py
+scripts/generate_demo_data.py
+scripts/launch_check.py
+scripts/release_scan.py
+scripts/run_tests.py
+scripts/take_screenshots.py
+tests/conftest.py
+tests/test_app_smoke.py
+tests/test_audit_demos.py
+tests/test_loader.py
+tests/test_numerics_formulas.py
+tests/test_properties.py
+tests/test_r2_targeted_fixes.py
+tests/test_r3_blocker_fixes.py
+tests/test_regression_review.py
+tests/test_units_safe_expr.py
+tests/test_workflow.py

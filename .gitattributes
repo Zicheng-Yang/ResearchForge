@@ -1,0 +1,4 @@
+* text=auto
+# Demo data files are hashed byte for byte. Never convert their line endings.
+demo_data/** -text
+*.png binary

@@ -1,0 +1,73 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.hypothesis/
+*.egg-info/
+build/
+dist/
+
+# Local runtime files
+user_data/
+*.log
+.streamlit/secrets.toml
+.env
+.env.*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# ---- Not part of the public release (see delivery/PUBLIC_RELEASE_MANIFEST.txt) ----
+# Environment recovery material and internal diagnostics
+env_check/
+ENVIRONMENT_READINESS.md
+ENVIRONMENT_TEST_LOG.txt
+INSTALLED_DEPENDENCIES.txt
+ZCODE_RELEASE_FINALIZATION_REPORT.md
+# Private reference material (not part of the project)
+references/
+# Material of the independent review of release candidate R1 (private, not part of the project)
+QA_GEMINI_R3/
+# Material of the independent review of release candidate R2 (private, not part of the project)
+QA_GEMINI_R2_FINAL/
+# Internal hand-off and release-candidate records (contain local paths)
+# Only the three public delivery documents are kept (README and the deployment guide refer to them).
+delivery/*
+!delivery/TEST_RESULTS.md
+!delivery/DEFECT_RESOLUTION_REPORT.md
+!delivery/PUBLIC_RELEASE_MANIFEST.txt
+RELEASE_CANDIDATE_STATUS.md
+IMPLEMENTATION_STATUS.md
+FINAL_EXECUTION_HANDOFF.md
+# Internal records of release candidate R2 (contain local paths and diagnostics)
+R2_TARGETED_FIX_REPORT.md
+R2_REGRESSION_TEST_RESULTS.md
+R2_RELEASE_STATUS.md
+# Internal records of release candidate R3 (contain local paths and diagnostics)
+R3_BLOCKER_FIX_REPORT.md
+R3_RELEASE_STATUS.md
+# Internal helper scripts
+scripts/list_tree.py
+scripts/safe_unzip.py
+scripts/debug_graph.py
+scripts/env_check.py
+scripts/make_release_candidate.py
+scripts/make_release_r2.py
+scripts/make_release_r3.py
+# Run logs: keep only the summaries that document the release candidate
+docs/logs/*
+!docs/logs/pytest_latest.json
+!docs/logs/audit_demo.txt
+!docs/logs/launch_check.json
+# Warm-up capture written by scripts/take_screenshots.py (intermediate file, not a document figure)
+docs/screenshots/_warmup.png
+# Project-specific scan rules for scripts/release_scan.py (account name, private keywords). Never commit.
+release_scan.local.json
+
+# NOTE: .kiro/ must stay in version control (Kiroween requirement). Never ignore it.

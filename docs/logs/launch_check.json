@@ -1,0 +1,9 @@
+{
+  "command": "python -m streamlit run app.py --server.headless true --server.port 8597",
+  "python": "3.13.1",
+  "health": "ok",
+  "root_status": 200,
+  "seconds_to_ready": 4.7,
+  "ok": true,
+  "finished_utc": "2026-12-03T17:45:17Z"
+}

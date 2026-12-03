@@ -1,0 +1,18 @@
+{
+  "enabled": false,
+  "name": "Run ResearchForge tests after code edits",
+  "description": "When a core module or test file is saved, run the pytest suite with the project virtual environment.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "researchforge/*.py",
+      "researchforge/ui/*.py",
+      "tests/*.py"
+    ]
+  },
+  "then": {
+    "type": "runCommand",
+    "command": ".venv\\Scripts\\python.exe -m pytest -q -x"
+  }
+}
